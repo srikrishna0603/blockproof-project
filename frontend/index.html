@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlockProof | Premium Verification Console</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="bg-grid"></div>
+  <div class="aurora aurora-1"></div>
+  <div class="aurora aurora-2"></div>
+  <div class="aurora aurora-3"></div>
+
+  <header class="navbar">
+    <div class="brand">
+      <div class="brand-icon">⚡</div>
+      <div class="brand-text">
+        <h3>BlockProof</h3>
+        <p>Blockchain-Based Document Verification</p>
+      </div>
+    </div>
+
+    <nav class="nav-links">
+      <a href="#hero">Home</a>
+      <a href="#features">Features</a>
+      <a href="#console">Console</a>
+      <a href="#history">History</a>
+      <a href="#explorer">Explorer</a>
+    </nav>
+
+    <button type="button" class="nav-cta" id="launchDemoBtn">Launch App</button>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-badge">SHA-256 · Tamper Detection · Immutable Chain</div>
+
+      <h1>
+        The future of
+        <span>document trust</span>
+        starts here.
+      </h1>
+
+      <p class="hero-subtext">
+        Upload any document, generate a secure digital fingerprint, record it in an immutable chain,
+        and verify authenticity in seconds.
+      </p>
+
+      <div class="hero-actions">
+        <button type="button" class="primary-btn" id="tryDemoBtn">Try Live Demo</button>
+        <button type="button" class="secondary-btn" id="seeFeaturesBtn">See Features</button>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-card">
+          <span class="stat-number">99.99%</span>
+          <span class="stat-label">Integrity Confidence</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">SHA-256</span>
+          <span class="stat-label">Cryptographic Hashing</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">&lt; 2s</span>
+          <span class="stat-label">Verification Speed</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-strip" id="features">
+      <div class="feature-box">
+        <div class="feature-icon blue">⬆</div>
+        <div>
+          <h4>Secure Upload</h4>
+          <p>Generate a unique file fingerprint instantly.</p>
+        </div>
+      </div>
+
+      <div class="feature-box">
+        <div class="feature-icon green">✓</div>
+        <div>
+          <h4>Fast Verification</h4>
+          <p>Detect modified or original documents in seconds.</p>
+        </div>
+      </div>
+
+      <div class="feature-box">
+        <div class="feature-icon gold">⛓</div>
+        <div>
+          <h4>Immutable Chain</h4>
+          <p>Every upload is recorded in a linked blockchain-like ledger.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="console-section" id="console">
+      <div class="floating-pill left-pill">Immutable Proof Engine</div>
+      <div class="floating-pill right-pill">Live Integrity Check</div>
+
+      <div class="device-shell">
+        <div class="device-glow"></div>
+
+        <div class="device-frame">
+          <div class="device-topbar">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+
+          <div class="device-screen">
+            <div class="screen-left">
+              <div class="console-badge">Premium Verification Workspace</div>
+              <h2>Verification Console</h2>
+              <p>
+                Upload original documents to store their fingerprint.
+                Verify any file later to detect tampering with precision.
+              </p>
+
+              <div class="mini-metrics">
+                <div class="metric">
+                  <span class="metric-title">Hash Engine</span>
+                  <span class="metric-value">SHA-256 Active</span>
+                </div>
+                <div class="metric">
+                  <span class="metric-title">Security Layer</span>
+                  <span class="metric-value">Tamper Detection</span>
+                </div>
+                <div class="metric">
+                  <span class="metric-title">Ledger Status</span>
+                  <span class="metric-value live">Immutable Chain Live</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="screen-right">
+              <div class="action-card upload-card">
+                <div class="card-top">
+                  <div class="card-icon">↑</div>
+                  <div>
+                    <h3>Upload Document</h3>
+                    <p>Store a trusted fingerprint for future validation.</p>
+                  </div>
+                </div>
+
+                <label class="file-wrap">
+                  <input type="file" id="uploadFile" class="file-input" />
+                  <span class="custom-file">Choose Upload File</span>
+                </label>
+
+                <div class="file-name" id="uploadFileName">No file selected</div>
+
+                <button type="button" class="action-btn upload-btn" id="uploadBtn">
+                  Upload to Secure Registry
+                </button>
+              </div>
+
+              <div class="action-card verify-card">
+                <div class="card-top">
+                  <div class="card-icon verify">✓</div>
+                  <div>
+                    <h3>Verify Document</h3>
+                    <p>Compare file fingerprint against stored record.</p>
+                  </div>
+                </div>
+
+                <label class="file-wrap">
+                  <input type="file" id="verifyFile" class="file-input" />
+                  <span class="custom-file">Choose Verification File</span>
+                </label>
+
+                <div class="file-name" id="verifyFileName">No file selected</div>
+
+                <button type="button" class="action-btn verify-btn" id="verifyBtn">
+                  Run Integrity Check
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="resultBox" class="result-box hidden">
+            <div class="result-top">
+              <span id="statusBadge" class="status-badge">STATUS</span>
+            </div>
+
+            <div class="result-message" id="resultMessage">Result message</div>
+
+            <div class="result-card">
+  <div class="result-label">SHA-256 Hash</div>
+
+  <div style="display: flex; align-items: center; gap: 10px;">
+    <div class="result-hash" id="resultHash">-</div>
+
+    <button id="copyHashBtn" style="
+      padding: 6px 10px;
+      font-size: 12px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    ">
+      Copy
+    </button>
+  </div>
+</div>
+
+              <div class="result-card">
+                <div class="result-label">Block Index</div>
+                <div class="result-value" id="resultBlockIndex">-</div>
+              </div>
+
+              <div class="result-card">
+                <div class="result-label">Block Hash</div>
+                <div class="result-hash" id="resultBlockHash">-</div>
+              </div>
+
+              <div class="result-card">
+                <div class="result-label">Chain Validity</div>
+                <div class="result-value" id="resultChainValid">-</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="history-section" id="history">
+      <div class="history-header">
+        <div>
+          <p class="history-tag">Operational Dashboard</p>
+          <h2>Uploaded Documents Registry</h2>
+          <p class="history-subtext">
+            Live view of documents stored in the system with timestamp, size, and cryptographic fingerprint preview.
+          </p>
+        </div>
+
+        <button type="button" class="refresh-btn" id="refreshRegistryBtn">Refresh Registry</button>
+      </div>
+
+      <div class="history-table-wrap">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>File Name</th>
+              <th>Uploaded At</th>
+              <th>File Size</th>
+              <th>Hash Preview</th>
+            </tr>
+          </thead>
+          <tbody id="documentsTableBody">
+            <tr>
+              <td colspan="4" class="empty-row">No documents loaded yet.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="explorer-section" id="explorer">
+      <div class="explorer-header">
+        <div>
+          <p class="explorer-tag">Chain Monitoring</p>
+          <h2>Blockchain Explorer</h2>
+          <p class="explorer-subtext">
+            Monitor the immutable ledger, validate chain integrity, and inspect the latest recorded block.
+          </p>
+        </div>
+
+        <button type="button" class="refresh-btn" id="refreshChainBtn">Refresh Chain</button>
+      </div>
+
+      <div class="explorer-grid">
+        <div class="explorer-card">
+          <div class="explorer-label">Total Blocks</div>
+          <div class="explorer-value" id="totalBlocks">-</div>
+        </div>
+
+        <div class="explorer-card">
+          <div class="explorer-label">Chain Status</div>
+          <div class="explorer-value" id="chainStatus">-</div>
+        </div>
+
+        <div class="explorer-card explorer-wide">
+          <div class="explorer-label">Latest Block Hash</div>
+          <div class="explorer-hash" id="latestBlockHash">-</div>
+        </div>
+
+        <div class="explorer-card explorer-wide">
+          <div class="explorer-label">Latest Previous Hash</div>
+          <div class="explorer-hash" id="latestPreviousHash">-</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-card">
+        <h3>Why this matters</h3>
+        <p>
+          Fake certificates and modified files are a real-world problem. BlockProof solves this using
+          cryptographic hashing and a blockchain-inspired verification workflow that detects tampering instantly.
+        </p>
+      </div>
+
+      <div class="about-card">
+        <h3>Startup Potential</h3>
+        <p>
+          This can evolve into a product for colleges, recruiters, training institutes, HR platforms,
+          and enterprise compliance systems that need fast and reliable document authenticity checks.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js?v=final2"></script>
+</body>
+</html>
