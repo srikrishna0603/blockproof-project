@@ -5,7 +5,10 @@ A full-stack web application that detects document tampering using SHA-256 hashi
 ---
 
 ## 🚀 Live Demo
-(After deployment, add your link here)
+## 🚀 Live Demo
+
+Frontend: https://blockproof-frontend.vercel.app  
+Backend API: https://blockproof-project.onrender.com
 
 ---
 
